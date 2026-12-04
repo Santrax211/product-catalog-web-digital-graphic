@@ -16,6 +16,14 @@ export function ProductCatalog({ products, categories, whatsappNumber }: Product
   const [selectedCategory, setSelectedCategory] = useState<number | null>(null)
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null)
 
+  const counts = useMemo(() => {
+    const acc: Record<number, number> = {}
+    for (const product of products) {
+      if (product.categoria_id !== null) acc[product.categoria_id] = (acc[product.categoria_id] ?? 0) + 1
+    }
+    return acc
+  }, [products])
+
   const filteredProducts = useMemo(() => {
     if (selectedCategory === null) return products
     return products.filter((product) => product.categoria_id === selectedCategory)
@@ -23,11 +31,13 @@ export function ProductCatalog({ products, categories, whatsappNumber }: Product
 
   return (
     <>
-      <div className="mb-8">
+      <div className="mb-10">
         <CategoryFilter
           categories={categories}
           selectedCategory={selectedCategory}
           onSelectCategory={setSelectedCategory}
+          counts={counts}
+          total={products.length}
         />
       </div>
       {filteredProducts.length === 0 ? (
@@ -35,13 +45,13 @@ export function ProductCatalog({ products, categories, whatsappNumber }: Product
           <p className="text-lg font-medium text-muted-foreground">No hay productos en esta categoría</p>
           <button
             onClick={() => setSelectedCategory(null)}
-            className="mt-4 text-sm font-medium text-primary underline-offset-4 hover:underline"
+            className="mt-4 text-sm font-medium underline decoration-signal decoration-2 underline-offset-4"
           >
             Ver todos los productos
           </button>
         </div>
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid border-l border-t border-border sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filteredProducts.map((product) => (
             <ProductCard
               key={product.id}

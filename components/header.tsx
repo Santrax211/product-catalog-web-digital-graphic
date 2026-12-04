@@ -16,7 +16,7 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <header className="sticky top-0 z-50 w-full border-b border-foreground bg-background">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link href="/" className="flex items-center">
             <div className="relative h-10 w-32 sm:h-12 sm:w-48">
@@ -32,12 +32,12 @@ export function Header() {
           </Link>
 
           {/* Menú Desktop */}
-          <nav className="hidden items-center gap-6 md:flex">
+          <nav className="hidden items-center gap-8 md:flex" aria-label="Principal">
             {menuItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                className="border-b-2 border-transparent py-1 text-sm font-medium text-foreground transition-colors hover:border-signal"
               >
                 {item.label}
               </Link>
@@ -50,6 +50,8 @@ export function Header() {
             size="icon"
             className="md:hidden"
             onClick={() => setIsOpen(true)}
+            aria-expanded={isOpen}
+            aria-controls="menu-movil"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -78,11 +80,12 @@ export function Header() {
           onClick={() => setIsOpen(false)}
         >
           <div
-            className="fixed right-0 top-0 h-full w-64 bg-background shadow-lg"
+            id="menu-movil"
+            className="fixed right-0 top-0 h-full w-64 border-l border-foreground bg-background"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b p-4">
-              <h2 className="text-lg font-semibold">Menú</h2>
+              <h2 className="text-lg font-bold">Menú</h2>
               <Button
                 variant="ghost"
                 size="icon"
@@ -104,13 +107,13 @@ export function Header() {
                 </svg>
               </Button>
             </div>
-            <nav className="flex flex-col gap-1 p-4">
+            <nav className="flex flex-col p-0">
               {menuItems.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setIsOpen(false)}
-                  className="rounded-md px-4 py-3 text-base font-medium transition-colors hover:bg-muted"
+                  className="border-b border-border px-4 py-4 text-base font-medium transition-colors hover:bg-muted"
                 >
                   {item.label}
                 </Link>

@@ -7,34 +7,35 @@ interface CategoryFilterProps {
   categories: Category[]
   selectedCategory: number | null
   onSelectCategory: (categoryId: number | null) => void
+  counts: Record<number, number>
+  total: number
 }
 
-export function CategoryFilter({ categories, selectedCategory, onSelectCategory }: CategoryFilterProps) {
+const base =
+  "-mb-px -mr-px flex items-baseline gap-2 border px-4 py-2.5 text-sm font-medium transition-colors"
+const on = "relative border-foreground bg-foreground text-background"
+const off = "border-border bg-background text-foreground hover:border-signal hover:relative"
+
+export function CategoryFilter({ categories, selectedCategory, onSelectCategory, counts, total }: CategoryFilterProps) {
   return (
-    <div id="categorias" className="flex flex-wrap gap-2">
+    <div id="categorias" role="group" aria-label="Filtrar por categoría" className="flex flex-wrap pb-px pr-px">
       <button
         onClick={() => onSelectCategory(null)}
-        className={cn(
-          "rounded-full border px-4 py-2 text-sm font-medium transition-colors",
-          selectedCategory === null
-            ? "border-primary bg-primary text-primary-foreground"
-            : "border-border bg-background text-foreground hover:bg-secondary",
-        )}
+        aria-pressed={selectedCategory === null}
+        className={cn(base, selectedCategory === null ? on : off)}
       >
         Todos
+        <span className="text-xs tabular-nums opacity-70">{total}</span>
       </button>
       {categories.map((category) => (
         <button
           key={category.id}
           onClick={() => onSelectCategory(category.id)}
-          className={cn(
-            "rounded-full border px-4 py-2 text-sm font-medium transition-colors",
-            selectedCategory === category.id
-              ? "border-primary bg-primary text-primary-foreground"
-              : "border-border bg-background text-foreground hover:bg-secondary",
-          )}
+          aria-pressed={selectedCategory === category.id}
+          className={cn(base, selectedCategory === category.id ? on : off)}
         >
           {category.nombre}
+          <span className="text-xs tabular-nums opacity-70">{counts[category.id] ?? 0}</span>
         </button>
       ))}
     </div>

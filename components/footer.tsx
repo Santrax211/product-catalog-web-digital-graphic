@@ -2,9 +2,9 @@ import Image from "next/image"
 
 export function Footer() {
   return (
-    <footer id="contacto" className="border-t border-border bg-muted/50">
+    <footer id="contacto" className="border-t-4 border-foreground bg-secondary">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-0">
           <div>
             <div className="relative h-28 w-64 mb-4">
               <Image
@@ -20,8 +20,8 @@ export function Footer() {
               industrias con garantía y soporte técnico.
             </p>
           </div>
-          <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wide">Contacto</h3>
+          <div className="lg:border-l lg:border-border lg:pl-8">
+            <h3 className="mb-4 text-base font-bold">Contacto</h3>
             <ul className="space-y-3 text-sm text-muted-foreground">
               <li className="flex items-center gap-2">
                 <svg
@@ -72,23 +72,23 @@ export function Footer() {
               </li>
             </ul>
           </div>
-          <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wide">Horario de Atención</h3>
+          <div className="lg:border-l lg:border-border lg:pl-8">
+            <h3 className="mb-4 text-base font-bold">Horario de Atención</h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>Lunes - Viernes: 9:00 - 18:00</li>
               <li>Sábados: 9:00 - 13:00</li>
               <li>Domingos: Cerrado</li>
             </ul>
           </div>
-          <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wide">Síguenos</h3>
+          <div className="lg:border-l lg:border-border lg:pl-8">
+            <h3 className="mb-4 text-base font-bold">Síguenos</h3>
             <div className="flex flex-wrap gap-3">
               {/* Facebook */}
               <a
                 href="https://facebook.com/maquiimport"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                className="flex h-10 w-10 items-center justify-center border border-foreground text-foreground transition-colors hover:bg-signal hover:border-signal"
                 aria-label="Facebook"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
@@ -100,7 +100,7 @@ export function Footer() {
                 href="https://instagram.com/maquiimport"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                className="flex h-10 w-10 items-center justify-center border border-foreground text-foreground transition-colors hover:bg-signal hover:border-signal"
                 aria-label="Instagram"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
@@ -112,7 +112,7 @@ export function Footer() {
                 href="https://tiktok.com/@maquiimport"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                className="flex h-10 w-10 items-center justify-center border border-foreground text-foreground transition-colors hover:bg-signal hover:border-signal"
                 aria-label="TikTok"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
@@ -124,7 +124,7 @@ export function Footer() {
                 href="https://youtube.com/@maquiimport"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                className="flex h-10 w-10 items-center justify-center border border-foreground text-foreground transition-colors hover:bg-signal hover:border-signal"
                 aria-label="YouTube"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
@@ -136,7 +136,7 @@ export function Footer() {
                 href="https://wa.me/51930545985"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                className="flex h-10 w-10 items-center justify-center border border-foreground text-foreground transition-colors hover:bg-signal hover:border-signal"
                 aria-label="WhatsApp"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
@@ -149,9 +149,9 @@ export function Footer() {
             </p>
           </div>
         </div>
-        <div className="mt-8 border-t border-border pt-8 text-center text-sm text-muted-foreground">
+        <div className="mt-12 border-t border-border pt-6 text-sm text-muted-foreground sm:flex sm:justify-between">
           <p>© {new Date().getFullYear()} DIGITAL GRAPHIC CORPORATION. Todos los derechos reservados.</p>
-          <p className="mt-2">Reyven Jonathan Collantes Saldaña</p>
+          <p className="mt-1 sm:mt-0">Reyven Jonathan Collantes Saldaña</p>
         </div>
       </div>
     </footer>
