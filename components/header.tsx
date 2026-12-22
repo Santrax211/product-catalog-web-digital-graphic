@@ -2,11 +2,24 @@
 
 import Link from "next/link"
 import Image from "next/image"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false)
+
+  useEffect(() => {
+    if (!isOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false)
+    }
+    document.addEventListener("keydown", onKey)
+    document.body.style.overflow = "hidden"
+    return () => {
+      document.removeEventListener("keydown", onKey)
+      document.body.style.overflow = ""
+    }
+  }, [isOpen])
 
   const menuItems = [
     { href: "/", label: "Catálogo" },
@@ -81,6 +94,9 @@ export function Header() {
         >
           <div
             id="menu-movil"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menú"
             className="fixed right-0 top-0 h-full w-64 border-l border-foreground bg-background"
             onClick={(e) => e.stopPropagation()}
           >
@@ -90,6 +106,7 @@ export function Header() {
                 variant="ghost"
                 size="icon"
                 onClick={() => setIsOpen(false)}
+                aria-label="Cerrar menú"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"

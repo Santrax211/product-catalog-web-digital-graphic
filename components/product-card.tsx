@@ -26,11 +26,12 @@ export function ProductCard({ product, onOpenDetail, whatsappNumber }: ProductCa
           src={product.imagen_url || "/placeholder.svg?height=400&width=400"}
           alt={product.nombre}
           fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
           className="object-cover"
         />
       </button>
       <div className="flex flex-1 flex-col p-5">
-        <p className="text-4xl font-bold leading-none tracking-tighter tabular-nums transition-colors group-hover:text-signal">
+        <p className="display text-5xl tabular-nums transition-colors group-hover:text-signal">
           {product.codigo_modelo}
         </p>
         <p className="mt-2 text-xs text-muted-foreground">{product.categories?.nombre || "Sin categoría"}</p>
@@ -46,6 +47,7 @@ export function ProductCard({ product, onOpenDetail, whatsappNumber }: ProductCa
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
+        aria-label={`Solicitar cotización de ${product.nombre} por WhatsApp`}
         className="flex w-full items-center justify-between bg-foreground px-5 py-3 text-sm font-medium text-background transition-colors hover:bg-signal hover:text-foreground"
       >
         Solicitar cotización

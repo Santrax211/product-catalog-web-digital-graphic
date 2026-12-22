@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import type { Product } from "@/lib/types"
-import { useEffect } from "react"
+import { useEffect, useRef } from "react"
 
 interface ProductDetailModalProps {
   product: Product | null
@@ -12,17 +12,22 @@ interface ProductDetailModalProps {
 }
 
 export function ProductDetailModal({ product, isOpen, onClose, whatsappNumber }: ProductDetailModalProps) {
+  const closeRef = useRef<HTMLButtonElement>(null)
+
   useEffect(() => {
+    if (!isOpen) return
+    const previousFocus = document.activeElement as HTMLElement | null
+    const previousOverflow = document.body.style.overflow
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose()
     }
-    if (isOpen) {
-      document.addEventListener("keydown", handleEscape)
-      document.body.style.overflow = "hidden"
-    }
+    document.addEventListener("keydown", handleEscape)
+    document.body.style.overflow = "hidden"
+    closeRef.current?.focus()
     return () => {
       document.removeEventListener("keydown", handleEscape)
-      document.body.style.overflow = "unset"
+      document.body.style.overflow = previousOverflow
+      previousFocus?.focus()
     }
   }, [isOpen, onClose])
 
@@ -36,8 +41,9 @@ export function ProductDetailModal({ product, isOpen, onClose, whatsappNumber }:
   return (
     <div role="dialog" aria-modal="true" aria-label={product.nombre} className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="fixed inset-0 bg-black/50" onClick={onClose} aria-hidden="true" />
-      <div className="relative z-10 w-full max-w-3xl overflow-hidden border border-foreground bg-card">
+      <div className="relative z-10 max-h-[calc(100dvh-2rem)] w-full max-w-3xl overflow-y-auto border border-foreground bg-card">
         <button
+          ref={closeRef}
           onClick={onClose}
           className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center border border-foreground bg-background text-foreground transition-colors hover:bg-signal hover:border-signal"
           aria-label="Cerrar"
@@ -65,7 +71,7 @@ export function ProductDetailModal({ product, isOpen, onClose, whatsappNumber }:
             />
           </div>
           <div className="flex flex-col p-6 md:p-8">
-            <p className="text-6xl font-bold leading-none tracking-tighter tabular-nums">{product.codigo_modelo}</p>
+            <p className="display text-7xl tabular-nums">{product.codigo_modelo}</p>
             <p className="mt-2 text-sm text-muted-foreground">{product.categories?.nombre || "Sin categoría"}</p>
             <h2 className="mt-6 text-xl font-bold leading-snug text-foreground">{product.nombre}</h2>
             <p className="mb-6 mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{product.descripcion}</p>

@@ -26,29 +26,20 @@ export default async function HomePage() {
       <Header />
       <main className="flex-1">
         <section className="border-b border-foreground">
-          <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-12 md:py-24 lg:px-8">
-            <div className="md:col-span-8">
-              <h1 className="text-balance text-4xl font-bold leading-[1.02] tracking-tighter md:text-7xl">
-                Catálogo de maquinaria industrial
-              </h1>
-              <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">
-                Equipos y repuestos importados de China. Elige un producto y solicita la cotización por WhatsApp.
+          <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-20 lg:px-8">
+            <h1 className="display text-balance text-5xl md:text-8xl">
+              Repuestos para impresoras de gran formato
+            </h1>
+            <div className="mt-8 flex flex-col gap-4 md:mt-10 md:flex-row md:items-end md:justify-between">
+              <p className="max-w-xl text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">
+                Cabezales, encoders, bombas y más, importados de China. Elige un producto y solicita la cotización por
+                WhatsApp.
+              </p>
+              <p className="border-t-2 border-signal pt-2 text-sm tabular-nums text-muted-foreground md:min-w-56">
+                <span className="font-bold text-foreground">{products?.length ?? 0}</span> productos en{" "}
+                <span className="font-bold text-foreground">{categories?.length ?? 0}</span> categorías
               </p>
             </div>
-            <dl className="flex gap-10 self-end md:col-span-4 md:justify-end">
-              <div>
-                <dd className="text-6xl font-bold leading-none tracking-tighter tabular-nums md:text-7xl">
-                  {products?.length ?? 0}
-                </dd>
-                <dt className="mt-2 border-t-2 border-signal pt-2 text-sm text-muted-foreground">Productos</dt>
-              </div>
-              <div>
-                <dd className="text-6xl font-bold leading-none tracking-tighter tabular-nums md:text-7xl">
-                  {categories?.length ?? 0}
-                </dd>
-                <dt className="mt-2 border-t-2 border-signal pt-2 text-sm text-muted-foreground">Categorías</dt>
-              </div>
-            </dl>
           </div>
         </section>
         <section className="py-10 md:py-14">

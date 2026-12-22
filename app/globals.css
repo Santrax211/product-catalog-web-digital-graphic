@@ -81,7 +81,7 @@
 }
 
 @theme inline {
-  --font-sans: "Helvetica Neue", Helvetica, "Nimbus Sans", Arial, sans-serif;
+  --font-sans: var(--font-archivo), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -136,6 +136,16 @@
   :focus-visible {
     outline: 2px solid var(--signal);
     outline-offset: 2px;
+  }
+}
+
+/* Rotulación de códigos de modelo y titulares: Archivo condensado */
+@layer components {
+  .display {
+    font-stretch: 75%;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 0.95;
   }
 }
 
