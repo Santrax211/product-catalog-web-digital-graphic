@@ -3,23 +3,30 @@
 import Link from "next/link"
 import Image from "next/image"
 import { useEffect, useState } from "react"
+import { Drawer } from "vaul"
 import { Button } from "@/components/ui/button"
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false)
 
+  // Cierra el menú si la pantalla pasa a tamaño de escritorio
   useEffect(() => {
-    if (!isOpen) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setIsOpen(false)
-    }
-    document.addEventListener("keydown", onKey)
-    document.body.style.overflow = "hidden"
-    return () => {
-      document.removeEventListener("keydown", onKey)
-      document.body.style.overflow = ""
-    }
-  }, [isOpen])
+    const desktop = window.matchMedia("(min-width: 768px)")
+    const close = () => desktop.matches && setIsOpen(false)
+    desktop.addEventListener("change", close)
+    return () => desktop.removeEventListener("change", close)
+  }, [])
+
+  // Las anclas se desplazan cuando el menú ya cerró y liberó el scroll
+  const goTo = (e: React.MouseEvent, href: string) => {
+    setIsOpen(false)
+    if (!href.startsWith("#")) return
+    e.preventDefault()
+    setTimeout(() => {
+      window.history.pushState(null, "", href)
+      document.querySelector(href)?.scrollIntoView()
+    }, 550)
+  }
 
   const menuItems = [
     { href: "/", label: "Catálogo" },
@@ -64,7 +71,6 @@ export function Header() {
             className="md:hidden"
             onClick={() => setIsOpen(true)}
             aria-expanded={isOpen}
-            aria-controls="menu-movil"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -86,22 +92,16 @@ export function Header() {
         </div>
       </header>
 
-      {/* Overlay Mobile Menu */}
-      {isOpen && (
-        <div
-          className="fixed inset-0 z-50 bg-black/50 md:hidden"
-          onClick={() => setIsOpen(false)}
-        >
-          <div
-            id="menu-movil"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Menú"
-            className="fixed right-0 top-0 h-full w-64 border-l border-foreground bg-background"
-            onClick={(e) => e.stopPropagation()}
+      {/* Menú móvil: se desliza desde la derecha y se cierra arrastrando */}
+      <Drawer.Root open={isOpen} onOpenChange={setIsOpen} direction="right" autoFocus>
+        <Drawer.Portal>
+          <Drawer.Overlay className="fixed inset-0 z-50 bg-black/50" />
+          <Drawer.Content
+            aria-describedby={undefined}
+            className="fixed bottom-0 right-0 top-0 z-50 w-64 border-l border-foreground bg-background"
           >
             <div className="flex items-center justify-between border-b p-4">
-              <h2 className="text-lg font-bold">Menú</h2>
+              <Drawer.Title className="text-lg font-bold">Menú</Drawer.Title>
               <Button
                 variant="ghost"
                 size="icon"
@@ -129,16 +129,16 @@ export function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  onClick={() => setIsOpen(false)}
-                  className="border-b border-border px-4 py-4 text-base font-medium transition-colors hover:bg-muted"
+                  onClick={(e) => goTo(e, item.href)}
+                  className="border-b border-border px-4 py-4 text-base font-medium transition-colors hover:bg-muted active:bg-muted"
                 >
                   {item.label}
                 </Link>
               ))}
             </nav>
-          </div>
-        </div>
-      )}
+          </Drawer.Content>
+        </Drawer.Portal>
+      </Drawer.Root>
     </>
   )
 }

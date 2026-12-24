@@ -81,6 +81,8 @@
 }
 
 @theme inline {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --font-sans: var(--font-archivo), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --color-background: var(--background);
@@ -149,9 +151,37 @@
   }
 }
 
+/* Respuesta al presionar */
+@utility press {
+  transition-property: transform, opacity, color, background-color, border-color;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-out);
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Ventana de detalle en escritorio */
+.modal-content[data-state="open"] { animation: modal-in 200ms var(--ease-out); }
+.modal-content[data-state="closed"] { animation: modal-out 150ms var(--ease-out) forwards; }
+.modal-overlay[data-state="open"] { animation: fade-in 200ms var(--ease-out); }
+.modal-overlay[data-state="closed"] { animation: fade-out 150ms var(--ease-out) forwards; }
+@keyframes modal-in { from { opacity: 0; scale: 0.97; } }
+@keyframes modal-out { to { opacity: 0; scale: 0.98; } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+
+/* Movimiento reducido: sin desplazamientos ni escalas, se conservan los fundidos */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+  .press:active { transform: none; opacity: 0.7; }
+  .modal-content[data-state="open"] { animation-name: fade-in; }
+  .modal-content[data-state="closed"] { animation-name: fade-out; }
+  [data-vaul-drawer][data-state="open"] { animation: fade-in 200ms ease !important; }
+  [data-vaul-drawer][data-state="closed"] { animation: fade-out 200ms ease forwards !important; }
+  .animate-in, .animate-out {
+    --tw-enter-scale: 1 !important;
+    --tw-exit-scale: 1 !important;
+    --tw-enter-translate-x: 0 !important;
+    --tw-enter-translate-y: 0 !important;
   }
 }

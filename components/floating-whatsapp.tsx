@@ -11,7 +11,7 @@ export function FloatingWhatsApp({ phoneNumber }: FloatingWhatsAppProps) {
       href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center border border-foreground bg-signal text-foreground transition-colors hover:bg-foreground hover:text-background"
+      className="fixed press bottom-4 right-4 z-40 flex h-12 w-12 sm:bottom-6 sm:right-6 sm:h-14 sm:w-14 items-center justify-center border border-foreground bg-signal text-foreground hover:bg-foreground hover:text-background"
       aria-label="Contactar por WhatsApp"
     >
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-7 w-7">

@@ -12,13 +12,13 @@ interface CategoryFilterProps {
 }
 
 const base =
-  "-mb-px -mr-px flex items-baseline gap-2 border px-4 py-2.5 text-sm font-medium transition-colors"
+  "-mb-px -mr-px flex items-baseline gap-2 border px-4 py-2.5 text-sm font-medium press"
 const on = "relative border-foreground bg-foreground text-background"
 const off = "border-border bg-background text-foreground hover:border-signal hover:relative"
 
 export function CategoryFilter({ categories, selectedCategory, onSelectCategory, counts, total }: CategoryFilterProps) {
   return (
-    <div id="categorias" role="group" aria-label="Filtrar por categoría" className="flex flex-wrap pb-px pr-px">
+    <div id="categorias" className="scroll-mt-20 flex flex-wrap pb-px pr-px" role="group" aria-label="Filtrar por categoría">
       <button
         onClick={() => onSelectCategory(null)}
         aria-pressed={selectedCategory === null}

@@ -20,7 +20,7 @@ export function ProductCard({ product, onOpenDetail, whatsappNumber }: ProductCa
       <button
         onClick={() => onOpenDetail(product)}
         aria-label={`Ver detalle de ${product.nombre}`}
-        className="relative aspect-square w-full overflow-hidden border-b border-border bg-muted"
+        className="relative aspect-square w-full overflow-hidden border-b border-border bg-muted transition-opacity duration-150 active:opacity-80"
       >
         <Image
           src={product.imagen_url || "/placeholder.svg?height=400&width=400"}
@@ -48,7 +48,7 @@ export function ProductCard({ product, onOpenDetail, whatsappNumber }: ProductCa
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Solicitar cotización de ${product.nombre} por WhatsApp`}
-        className="flex w-full items-center justify-between bg-foreground px-5 py-3 text-sm font-medium text-background transition-colors hover:bg-signal hover:text-foreground"
+        className="flex w-full items-center justify-start gap-3 bg-foreground px-5 py-3 text-sm font-medium text-background transition-[color,background-color,opacity] duration-150 active:opacity-80 sm:justify-between hover:bg-signal hover:text-foreground"
       >
         Solicitar cotización
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4" aria-hidden="true">

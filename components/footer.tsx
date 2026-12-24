@@ -88,7 +88,7 @@ export function Footer() {
                 href="https://facebook.com/maquiimport"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-10 w-10 items-center justify-center border border-foreground text-foreground transition-colors hover:bg-signal hover:border-signal"
+                className="flex h-10 w-10 items-center justify-center border border-foreground text-foreground press hover:bg-signal hover:border-signal"
                 aria-label="Facebook"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
@@ -100,7 +100,7 @@ export function Footer() {
                 href="https://instagram.com/maquiimport"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-10 w-10 items-center justify-center border border-foreground text-foreground transition-colors hover:bg-signal hover:border-signal"
+                className="flex h-10 w-10 items-center justify-center border border-foreground text-foreground press hover:bg-signal hover:border-signal"
                 aria-label="Instagram"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
@@ -112,7 +112,7 @@ export function Footer() {
                 href="https://tiktok.com/@maquiimport"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-10 w-10 items-center justify-center border border-foreground text-foreground transition-colors hover:bg-signal hover:border-signal"
+                className="flex h-10 w-10 items-center justify-center border border-foreground text-foreground press hover:bg-signal hover:border-signal"
                 aria-label="TikTok"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
@@ -124,7 +124,7 @@ export function Footer() {
                 href="https://youtube.com/@maquiimport"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-10 w-10 items-center justify-center border border-foreground text-foreground transition-colors hover:bg-signal hover:border-signal"
+                className="flex h-10 w-10 items-center justify-center border border-foreground text-foreground press hover:bg-signal hover:border-signal"
                 aria-label="YouTube"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
@@ -136,7 +136,7 @@ export function Footer() {
                 href="https://wa.me/51930545985"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-10 w-10 items-center justify-center border border-foreground text-foreground transition-colors hover:bg-signal hover:border-signal"
+                className="flex h-10 w-10 items-center justify-center border border-foreground text-foreground press hover:bg-signal hover:border-signal"
                 aria-label="WhatsApp"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
